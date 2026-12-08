@@ -1,0 +1,13 @@
+Fecha: 2026-12-07
+Configuracion: k=3, chunk_size=200, chunk_overlap=30
+
+0.33  1.00  cual es la máxima carga que puedo aplicar a un poste si su carga de rotura es 350 Kg
+0.33  1.00  que factor de seguridad asegura la estabilidad de un poste cimentado en terreno arcilloso
+0.33  1.00  puedo aplicar 2 kg/cm2 a un suelo con capacidad portante 3 Kg/cm2 durante un sismo
+0.33  1.00  un cable con hielo puede soportar 1500 kg si su tensión de ruptura es de 2000 kg
+0.33  1.00  es seguro un conductor aéreo a 6 m sobre el suelo
+0.33  1.00  es competente un suelo que soporta una carga igual a la mitad de su capacidad portante
+0.33  1.00  es seguro un conductor aéreo con hielo cuya mínima distancia al suelo es 7 m
+0.67  1.00  esta dentro de la norma un poste diseñado con factor de seguridad de 3
+
+promedio -> precision: 0.375  recall: 1.000
