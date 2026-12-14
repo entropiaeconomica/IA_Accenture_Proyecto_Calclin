@@ -41,7 +41,3 @@ vector_store = Chroma(
 # Guardar un fragmento de texto (chunk) en el vector store
 vector_store.add_texts(["El cliente realiza hasta tres reintentos en caso de error de red."])
 print("Chunk guardado exitosamente en Chroma.")
-
-
-
-

@@ -9,21 +9,28 @@ load_dotenv()
 @tool
 def buscar_en_documentacion(consulta: str) -> str:
     """Busca información relevante en la
-    documentación interna del producto."""
-    articulos = {
-        "instalación": (
-            "Para instalar, corre 'pip install' seguido "
-            "del nombre del paquete."
+    documentación interna del producto.
+    Usar cuando la pregunta es sobre cómo
+    funciona algo del sistema."""
+    documentacion = {
+        "reintentos": (
+            "El cliente reintenta hasta 3 veces "
+            "ante un TimeoutError, con espera "
+            "creciente."
         ),
-        "facturación": (
-            "La facturación se gestiona desde el panel "
-            "de Configuración."
+        "costos": (
+            "El costo se calcula a partir de "
+            "totalTokenCount, según la tarifa "
+            "vigente."
         ),
     }
-    for clave, texto in articulos.items():
+    for clave, texto in documentacion.items():
         if clave in consulta.lower():
             return texto
-    return "No encontré información para esa consulta."
+    return (
+        "No se encontró información sobre esa "
+        "consulta en la documentación."
+    )
 
 @tool
 def calcular(expresion: str) -> str:
@@ -47,9 +54,19 @@ prompt_agente = ChatPromptTemplate.from_messages([
 modelo = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0.7)
 herramientas = [buscar_en_documentacion, calcular]
 agente = create_tool_calling_agent(modelo, herramientas, prompt=prompt_agente)
-ejecutor_agente = AgentExecutor(agent=agente, tools=herramientas, verbose=True)
+ejecutor_agente = AgentExecutor(
+    agent=agente, 
+    tools=herramientas, 
+    verbose=True, 
+    return_intermediate_steps=True
+)
+
 resultado = ejecutor_agente.invoke({"entrada": "¿Cuánto es 340 más 215?"})
-print(resultado["output"][0]["text"])  # Debería imprimir el resultado del cálculo
+for accion, observacion in resultado["intermediate_steps"]:
+    print(accion.tool, accion.tool_input, "->", observacion)
 
+#resultado_1 = ejecutor_agente.invoke({"entrada": "¿Cuántas veces reintenta el cliente ante un error?"})
+#print(resultado_1["output"][0]["text"])
 
-
+#resultado_2 = ejecutor_agente.invoke({"entrada": "¿Cuántas veces reintenta el cliente, y cuánto sería eso multiplicado por 2?"})
+#print(resultado_2["output"][0]["text"])

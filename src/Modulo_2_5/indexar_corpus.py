@@ -29,5 +29,14 @@ vectorstore = Chroma.from_documents(
 
 print(f"Indexados {len(chunks)} chunks en ./vectorstore")
 
+vectorstore_recuperado = Chroma(
+    persist_directory="./vectorstore",
+    embedding_function=embeddings,
+)
+
+print(vectorstore_recuperado._collection.count())
+
+
+
 
 

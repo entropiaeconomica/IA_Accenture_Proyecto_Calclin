@@ -1,4 +1,4 @@
-from consumir_API_Gemini_Lite import prueba_de_conexion
+from consumir_API_Gemini_Lite import prueba_de_conexion_sin_esquema
 
 BANCO_DE_PROMPTS = [
     {
@@ -31,7 +31,7 @@ for prompt in BANCO_DE_PROMPTS:
         pruebas += 1
         try:
             print(f"Intento {intento + 1} de {intentos} para el prompt '{prompt['nombre']}' (ID: {prompt['id']})")
-            respuesta = prueba_de_conexion(pregunta, system_instruction)
+            respuesta = prueba_de_conexion_sin_esquema(pregunta, system_instruction)
             print(f"Respuesta obtenida: {respuesta}")
             exitos += 1
         except Exception as e:
